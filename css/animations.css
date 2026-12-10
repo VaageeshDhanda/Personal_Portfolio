@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Animations & Expressive 3D Sketchbook Motion
+   ========================================================================== */
+
+/* Preloader Pencil Stroke Drawing */
+.draw-path {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: drawStroke 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.draw-delay-1 { animation-delay: 0.2s; }
+.draw-delay-2 { animation-delay: 0.42s; }
+.draw-delay-3 { animation-delay: 0.65s; }
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.preloader-pencil {
+  animation: sketchMove 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes sketchMove {
+  0%   { transform: translate(-45px, 14px) rotate(-8deg); }
+  35%  { transform: translate(-8px, -10px) rotate(4deg); }
+  70%  { transform: translate(26px, 16px) rotate(-6deg); }
+  100% { transform: translate(-18px, 32px) rotate(6deg); }
+}
+
+.preloader-bar-fill {
+  animation: preloaderFill 1.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes preloaderFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Floating 3D Stationery */
+.item-pencil .stationery-3d {
+  animation: floatGentleA 5.8s ease-in-out infinite;
+}
+
+.item-eraser .stationery-3d {
+  animation: floatGentleB 6.4s ease-in-out infinite;
+}
+
+.item-plane .stationery-3d {
+  animation: floatGentleC 5.2s ease-in-out infinite;
+}
+
+.item-ruler .stationery-3d {
+  animation: floatGentleB 7.2s ease-in-out infinite;
+}
+
+.item-clip-1 svg {
+  animation: floatGentleA 4.9s ease-in-out infinite reverse;
+}
+
+.item-clip-2 svg {
+  animation: floatGentleC 5.6s ease-in-out infinite reverse;
+}
+
+@keyframes floatGentleA {
+  0%, 100% { transform: translateY(0px) rotate(-14deg); }
+  50%      { transform: translateY(-12px) rotate(-9deg); }
+}
+
+@keyframes floatGentleB {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50%      { transform: translateY(-10px) rotate(13deg); }
+}
+
+@keyframes floatGentleC {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* Paper Plane Flight Loop on Click */
+.item-plane.is-flying {
+  animation: planeFlight 1.45s cubic-bezier(0.32, 0.08, 0.24, 1) forwards !important;
+}
+
+@keyframes planeFlight {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25%  { transform: translate(-26vw, -12vh) rotate(-28deg) scale(1.15); }
+  55%  { transform: translate(-58vw, 18vh) rotate(-165deg) scale(0.95); }
+  80%  { transform: translate(-18vw, 32vh) rotate(-320deg) scale(1.08); }
+  100% { transform: translate(0, 0) rotate(-360deg) scale(1); }
+}
+
+/* 3D Illustrated Avatar Animations */
+.avatar-halo-svg {
+  animation: spinSlow 36s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.layer-character {
+  animation: avatarBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes avatarBreathe {
+  0%, 100% { transform: translateZ(18px) translateY(0px); }
+  50%      { transform: translateZ(18px) translateY(-5px); }
+}
+
+.avatar-eyes {
+  transform-origin: 110px 98px;
+  animation: avatarBlink 4.8s infinite;
+}
+
+@keyframes avatarBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+.prop-pencil {
+  animation: chipBob 3.8s ease-in-out infinite;
+}
+
+.prop-code {
+  animation: chipBob 4.4s ease-in-out infinite reverse;
+}
+
+@keyframes chipBob {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50%      { transform: translateY(-6px) rotate(-2deg); }
+}
+
+/* Cover & Spread Page Reveal */
+.notebook-page.active .cover-3d-shell,
+.notebook-page.active .spread-book {
+  animation: pageReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageReveal {
+  0% {
+    opacity: 0.35;
+    transform: rotateX(4deg) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+/* Staggered element reveal inside newly opened page */
+.notebook-page.active .section-heading,
+.notebook-page.active .bio-card,
+.notebook-page.active .project-card,
+.notebook-page.active .skill-sticker,
+.notebook-page.active .cert-card,
+.notebook-page.active .nco-award-card,
+.notebook-page.active .contact-sticker {
+  animation: sketchCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.notebook-page.active .project-card:nth-child(2),
+.notebook-page.active .skill-sticker:nth-child(2),
+.notebook-page.active .cert-card:nth-child(2),
+.notebook-page.active .contact-sticker:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.notebook-page.active .project-card:nth-child(3),
+.notebook-page.active .skill-sticker:nth-child(3),
+.notebook-page.active .cert-card:nth-child(3),
+.notebook-page.active .contact-sticker:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.notebook-page.active .skill-sticker:nth-child(4),
+.notebook-page.active .cert-card:nth-child(4),
+.notebook-page.active .contact-sticker:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.notebook-page.active .skill-sticker:nth-child(5),
+.notebook-page.active .cert-card:nth-child(5) {
+  animation-delay: 0.24s;
+}
+
+.notebook-page.active .cert-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+@keyframes sketchCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3D Page Turn Flip Leaf Keyframes */
+.page-flip-overlay.flip-forward .flip-leaf {
+  animation: flipLeafForward 0.56s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+}
+
+.page-flip-overlay.flip-backward .flip-leaf {
+  animation: flipLeafBackward 0.56s cubic-bezier(0.45, 0.05, 0.2, 1) forwards;
+}
+
+@keyframes flipLeafForward {
+  0%   { transform: rotateY(0deg); }
+  50%  { transform: rotateY(-95deg) skewY(-2deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes flipLeafBackward {
+  0%   { transform: rotateY(0deg); }
+  50%  { transform: rotateY(95deg) skewY(2deg); }
+  100% { transform: rotateY(180deg); }
+}
+
+/* Doodle Spark Particles */
+.spark-particle {
+  position: fixed;
+  pointer-events: none;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--text-primary);
+  animation: sparkFloat 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sparkFloat {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+  }
+}
+
+/* Handwritten text underline / pulse highlight */
+.cover-doodle-star {
+  animation: gentleWiggle 4.5s ease-in-out infinite;
+}
+
+@keyframes gentleWiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(8deg); }
+}
