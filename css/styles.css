@@ -634,10 +634,11 @@ html[data-theme="dark"] .theme-thumb {
 
 .cover-ring {
   width: 28px;
-  height: 11px;
+  height: 8px;
   margin-left: -18px;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--ring-metal-light), var(--ring-metal-mid) 55%, var(--ring-metal-dark));
+  /* background: linear-gradient(180deg, var(--ring-metal-light), var(--ring-metal-mid) 55%, var(--ring-metal-dark)); */
+  background: #505050;
   box-shadow: 0 2px 4px var(--page-shadow);
 }
 
